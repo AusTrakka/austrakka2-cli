@@ -702,7 +702,7 @@ def opt_is_multi_valued(is_update: bool = False, var_name = 'is_multi_valued', *
         'help': 'Whether a field can have multiple values at once.',
     }
     return create_option(
-        '--multi-valued/--not-multi-valued',
+        '--is-multi-valued/--not-multi-valued',
         var_name,
         type=bool,
         is_flag=True,
