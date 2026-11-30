@@ -248,16 +248,18 @@ def options_seq_id_or_file(func):
 
 
 def opt_field_name(**attrs: t.Any):
-    defaults = {
-        'required': True,
-        'multiple': True,
-        'help': 'Field name for this project or organisation',
+    options: dict[str, t.Any] = {
+        "required": True,
+        "multiple": True,
+        "help": "Field name for this project or organisation",
+        **attrs,
     }
-    return create_option(
+    param_name = "field_names" if options["multiple"] else "field_name"
+    return click.option(
         "-fn",
         "--field-name",
-        type=click.STRING,
-        **{**defaults, **attrs}
+        param_name,
+        **options,
     )
 
 
