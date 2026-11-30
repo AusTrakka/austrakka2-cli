@@ -251,11 +251,11 @@ def opt_field_name(**attrs: t.Any):
     defaults = {
         'required': True,
         'multiple': True,
-        'help': 'Field name to show for this project',
+        'help': 'Field name for this project or organisation',
     }
     return create_option(
         "-fn",
-        "--field-names",
+        "--field-name",
         type=click.STRING,
         **{**defaults, **attrs}
     )
@@ -780,6 +780,35 @@ def opt_field_and_source(**attrs: t.Any):
         '-fs',
         '--field-source',
         type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+def opt_field_source(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'New source for the field. '
+                'Sources include: both, sample, dataset. '
+                'Omit to leave the source unchanged.',
+    }
+    return create_option(
+        '-s',
+        '--source',
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+
+def opt_field_hidden(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'Set whether the field is hidden in the UI (true or false). '
+                'Omit to leave the hidden setting unchanged.',
+    }
+    return create_option(
+        '--hidden',
+        type=click.BOOL,
         **{**defaults, **attrs}
     )
 

@@ -6,9 +6,13 @@ from trakka.utils.output import table_format_option
 
 from trakka.utils.options import \
     opt_field_name, \
-    opt_field_and_source
+    opt_field_and_source, \
+    opt_field_source, \
+    opt_field_hidden
+
 from .funcs import \
     add_field_project, \
+    update_field_project, \
     get_project_field_list, \
     remove_project_field
 
@@ -31,6 +35,17 @@ def project_add_field(project_abbrev: str, field_source):
     add_field_project(project_abbrev, field_source)
 
 
+@field.command('update', hidden=hide_admin_cmds())
+@opt_field_name(multiple=False)
+@opt_field_source()
+@opt_field_hidden()
+@click.argument('project-abbrev', type=str)
+def project_update_field(project_abbrev: str, field_name: str, source: str, hidden: bool):
+    """
+    Update field for a given project.
+    """
+    update_field_project(project_abbrev, field_name, source, hidden)
+    
 @field.command('remove', hidden=hide_admin_cmds())
 @click.argument('project-abbrev', type=str)
 @opt_field_name()
