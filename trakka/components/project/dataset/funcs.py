@@ -5,7 +5,7 @@ import time
 from loguru import logger
 from trakka.utils.api import api_get, api_patch
 from trakka.utils.fs import get_hash
-from trakka.utils.helpers.output import call_get_and_print_table_on_state_change
+from trakka.utils.helpers.output import call_get_and_print, call_get_and_print_table_on_state_change
 from trakka.utils.helpers.output import call_get_and_print_dataset_status
 from trakka.utils.helpers.upload import upload_multipart_tracking_token
 from trakka.utils.misc import logger_wraps
@@ -145,3 +145,21 @@ def print_detailed_job_feedbacks(out_format: str, abbrev: str, tracking_token: s
         data,
         out_format,
     )
+
+
+@logger_wraps()
+def get_dataset(
+        abbrev: str,
+        dataset_id: int,
+        out_format: str,
+):
+    call_get_and_print(f'{PROJECT_PATH}/{abbrev}/dataset/{dataset_id}/v1', out_format)
+
+
+@logger_wraps()
+def get_dataset_v2(
+        abbrev: str,
+        dataset_id: int,
+        out_format: str,
+):
+    call_get_and_print(f'{PROJECT_PATH}/{abbrev}/dataset/{dataset_id}', out_format)
