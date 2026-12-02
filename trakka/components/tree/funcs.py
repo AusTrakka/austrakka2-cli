@@ -43,33 +43,32 @@ def update_tree(
         name: str,
         description: str,
         project: str,
-        is_active: bool,
 ):
-    tree = get_tree_by_abbrev(abbrev)
+    existing_tree = get_tree_by_abbrev(abbrev)
+    updated_tree = {
+        'name': existing_tree['name'],
+        'description': existing_tree['description'],
+        'project': existing_tree['projectGlobalId'],
+    }
 
     if name is not None:
-        tree['name'] = name
+        updated_tree['name'] = name
     if description is not None:
-        tree['description'] = description
-    if is_active is not None:
-        tree['isActive'] = is_active
+        updated_tree['description'] = description
     if project is not None:
-        tree['project'] = project
+        updated_tree['project'] = project
 
     api_put(
         path=f'{TREE_PATH}/{abbrev}',
-        data=tree
+        data=updated_tree
     )
 
 @logger_wraps()
-def rename_tree(abbrev: str, new_abbrev: str):
-    tree = get_tree_by_abbrev(abbrev)
-
+def rename_tree(identifier: str, new_abbrev: str):
     api_patch(
-        path=f'{TREE_PATH}/rename',
+        path=f'{TREE_PATH}/rename/{identifier}',
         data={
-            'treeId': tree['treeId'],
-            'abbreviation': new_abbrev
+            'newAbbreviation': new_abbrev
         }
     )
 
