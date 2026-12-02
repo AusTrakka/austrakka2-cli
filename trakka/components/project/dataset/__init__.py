@@ -3,10 +3,10 @@ from trakka.utils.options import opt_analysis_label, \
     opt_tracking_token, \
     opt_detailed
 from trakka.components.project.dataset.funcs import add_dataset_blocking, \
-    active_dataset_entry_list_get, disable_dataset
+    active_dataset_entry_list_get, disable_dataset, get_dataset, get_dataset_v2
 from trakka.components.project.dataset.funcs import add_dataset, \
     track_dataset
-from trakka.utils.output import table_format_option
+from trakka.utils.output import FORMATS, table_format_option
 
 
 @click.group()
@@ -80,3 +80,25 @@ def get_active_dataset_entry_list(project_abbrev: str, out_format: str):
 def project_dataset_disable(project_abbrev: str, dataset_id: int):
     """Disable a dataset for a given project"""
     disable_dataset(project_abbrev, dataset_id)
+
+
+@dataset.command('get')
+@click.option('-id',
+              '--dataset-id',
+              help='dataset to get', )
+@click.argument('project-abbrev', type=str)
+@table_format_option(FORMATS.CSV)
+def dataset_get(project_abbrev: str, dataset_id: int, out_format: str):
+    """Get a dataset for a given project"""
+    get_dataset(project_abbrev, dataset_id, out_format)
+
+
+@dataset.command('get-v2')
+@click.option('-id',
+              '--dataset-id',
+              help='dataset to get', )
+@click.argument('project-abbrev', type=str)
+@table_format_option(FORMATS.CSV)
+def dataset_get_v2(project_abbrev: str, dataset_id: int, out_format: str):
+    """[Experimental] Get a dataset for a given project"""
+    get_dataset_v2(project_abbrev, dataset_id, out_format)
