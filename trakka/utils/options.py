@@ -236,7 +236,6 @@ def opt_field_name(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
-
 def opt_new_name(**attrs: t.Any):
     defaults = {
         'required': True,
@@ -250,6 +249,18 @@ def opt_new_name(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_new_abbrev(var_name:str="new_abbrev", **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': False,
+        'help': 'New abbreviation to assign to an entity.',
+    }
+    return create_option(
+        "--new",
+        var_name,
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
 
 def opt_description(**attrs: t.Any):
     defaults = {
