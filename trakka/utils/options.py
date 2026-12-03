@@ -224,16 +224,18 @@ def options_seq_id_or_file(func):
 
 
 def opt_field_name(**attrs: t.Any):
-    defaults = {
-        'required': True,
-        'multiple': True,
-        'help': 'Field name to show for this project',
+    options: dict[str, t.Any] = {
+        "required": True,
+        "multiple": True,
+        "help": "Field name for this project or organisation",
+        **attrs,
     }
-    return create_option(
+    param_name = "field_names" if options["multiple"] else "field_name"
+    return click.option(
         "-fn",
-        "--field-names",
-        type=click.STRING,
-        **{**defaults, **attrs}
+        "--field-name",
+        param_name,
+        **options,
     )
 
 def opt_new_name(**attrs: t.Any):
@@ -781,6 +783,35 @@ def opt_field_and_source(**attrs: t.Any):
         '-fs',
         '--field-source',
         type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+def opt_field_source(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'New source for the field. '
+                'Sources include: both, sample, dataset. '
+                'Omit to leave the source unchanged.',
+    }
+    return create_option(
+        '-s',
+        '--source',
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+
+def opt_field_hidden(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'Set whether the field is hidden in the UI (true or false). '
+                'Omit to leave the hidden setting unchanged.',
+    }
+    return create_option(
+        '--hidden',
+        type=click.BOOL,
         **{**defaults, **attrs}
     )
 

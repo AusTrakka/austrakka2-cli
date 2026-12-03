@@ -1,7 +1,7 @@
 from typing import List
 from loguru import logger
 
-from trakka.utils.api import api_patch, api_get
+from trakka.utils.api import api_patch, api_get, api_post
 from trakka.utils.misc import logger_wraps
 from trakka.utils.output import print_dict
 from trakka.utils.paths import PROJECT_PATH
@@ -43,11 +43,28 @@ def add_field_project(abbrev: str, field_names: List[str]):
         })
 
     # Replace 'abbrev' with your actual value
-    return api_patch(
+    return api_post(
         path=f'{PROJECT_PATH}/add-project-field/{abbrev}',
         data=field_name_objs
     )
 
+
+@logger_wraps()
+def update_field_project(abbrev: str, field_name: str, source: str, hidden: bool):
+    if not source and hidden is None:
+        raise ValueError("Source and Hidden cannot both be empty")
+
+    data = {"fieldName": field_name}
+    if source:
+        data["restrictionName"] = short_to_long(source)
+
+    if hidden is not None:
+        data["hidden"] = hidden
+
+    return api_patch(
+        path=f'{PROJECT_PATH}/update-project-field/{abbrev}',
+        data=[data]
+    )
 
 @logger_wraps()
 def get_project_field_list(
