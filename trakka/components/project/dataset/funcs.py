@@ -51,3 +51,21 @@ def disable_dataset(
 def list_dataset(abbrev: str, out_format: str):
     path = "/".join([PROJECT_PATH, abbrev, 'active-dataset-entry-list'])
     call_get_and_print(path, out_format)
+
+
+@logger_wraps()
+def get_dataset(
+        abbrev: str,
+        dataset_id: int,
+        out_format: str,
+):
+    call_get_and_print(f'{PROJECT_PATH}/{abbrev}/dataset/{dataset_id}/v1', out_format)
+
+
+@logger_wraps()
+def get_dataset_v2(
+        abbrev: str,
+        dataset_id: int,
+        out_format: str,
+):
+    call_get_and_print(f'{PROJECT_PATH}/{abbrev}/dataset/{dataset_id}', out_format)
