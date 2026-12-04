@@ -4,12 +4,13 @@ import click
 
 from trakka.utils.output import table_format_option
 from trakka.components.tree.version import version
-from trakka.components.tree.funcs import list_trees, disable_tree, enable_tree
+from trakka.components.tree.funcs import list_trees, disable_tree, enable_tree, rename_tree
 from trakka.components.tree.funcs import add_tree
 from trakka.components.tree.funcs import update_tree
 from trakka.utils.cmd_filter import show_admin_cmds
 from trakka.utils.cmd_filter import hide_admin_cmds
-from trakka.utils.options import opt_abbrev, opt_file, opt_show_disabled
+from trakka.utils.options import opt_abbrev, opt_file, opt_show_disabled,\
+    opt_identifier, opt_new_abbrev
 from trakka.utils.options import opt_name
 from trakka.utils.options import opt_description
 from trakka.utils.options import opt_is_active
@@ -69,13 +70,11 @@ def tree_add(
 @opt_name(help='Tree Name', required=False)
 @opt_description(required=False)
 @opt_project(required=False)
-@opt_is_active(is_update=True)
 def tree_update(
         tree_abbrev: str,
         name: str,
         description: str,
-        project: str,
-        is_active: bool,
+        project: str
 ):
     """Update the properties of a named tree. This does not upload a newick
     file and does not create a new version of the specified tree."""
@@ -83,10 +82,15 @@ def tree_update(
         tree_abbrev,
         name,
         description,
-        project,
-        is_active,
+        project
     )
 
+@tree.command('rename')
+@opt_identifier(option_name='--tree', var_name='identifier')
+@opt_new_abbrev(help='The new abbreviation to assign to the Tree')
+def tree_rename(identifier: str, new_abbrev: str):
+    """Rename a tree abbreviation"""
+    rename_tree(identifier, new_abbrev)
 
 @tree.command('disable', hidden=hide_admin_cmds())
 @click.argument('tree-abbrev', type=str)

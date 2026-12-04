@@ -2,17 +2,17 @@ from typing import List
 
 import click
 
-from trakka.utils.cmd_filter import hide_admin_cmds
-from trakka.utils.output import table_format_option
-from trakka.components.fieldtype.funcs import list_fieldtypes
 from trakka.components.fieldtype.funcs import add_fieldtype
+from trakka.components.fieldtype.funcs import list_fieldtypes
 from trakka.components.fieldtype.funcs import update_fieldtype
 from trakka.components.fieldtype.value import value
+from trakka.utils.cmd_filter import hide_admin_cmds
+from trakka.utils.cmd_filter import show_admin_cmds
 from trakka.utils.options import opt_description
-from trakka.utils.options import opt_name
 from trakka.utils.options import opt_fieldtype_value
 from trakka.utils.options import opt_is_active
-from trakka.utils.cmd_filter import show_admin_cmds
+from trakka.utils.options import opt_name
+from trakka.utils.output import table_format_option
 
 
 @click.group()
@@ -49,7 +49,7 @@ def fieldtype_add(name: str, description: str, values: List[str]):
 def fieldtype_update(
         name: str,
         description: str,
-        is_active: bool,
+        is_active: bool
 ):
     """Update a fieldtype"""
     update_fieldtype(name, description, is_active)
