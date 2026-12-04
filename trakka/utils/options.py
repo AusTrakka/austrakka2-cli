@@ -251,7 +251,7 @@ def opt_field_name(**attrs: t.Any):
     defaults = {
         'required': True,
         'multiple': True,
-        'help': 'Field name to show for this project',
+        'help': 'Field name',
     }
     return create_option(
         "-fn",
@@ -696,7 +696,12 @@ def opt_fieldtype_value(var_name='values', **attrs: t.Any):
     )
 
 
-def opt_resource_type(**attrs: t.Any):
+def opt_resource_type(
+        valid_resources: t.Union[t.List[str], None] = None, 
+        **attrs: t.Any
+):
+    if valid_resources is None:
+        valid_resources = ALL_RESOURCES
     defaults = {
         'required': True,
         'help': 'Resource type that is the subject of access control. ',
@@ -704,7 +709,7 @@ def opt_resource_type(**attrs: t.Any):
     return create_option(
         '-rt',
         '--resource-type',
-        type=click.Choice(ALL_RESOURCES),
+        type=click.Choice(valid_resources),
         **{**defaults, **attrs}
     )
 
