@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Union
 
 from pathlib import Path
 from io import BufferedReader, StringIO
@@ -7,9 +7,11 @@ import codecs
 from loguru import logger
 import pandas as pd
 
+from trakka.utils.helpers.output import call_get_and_print
 from trakka.utils.misc import logger_wraps
 from trakka.utils.api import api_post_multipart
-from trakka.utils.paths import SUBMISSION_PATH
+from trakka.utils.paths import SUBMISSION_PATH, TENANT_PATH
+from trakka.utils.privilege import ORG_RESOURCE, PROJECT_RESOURCE, TENANT_RESOURCE
 
 SUBMISSION_UPLOAD = 'UploadSubmissions'
 SUBMISSION_UPLOAD_APPEND = 'UploadSubmissions?appendMode=True'
@@ -143,4 +145,33 @@ def _call_submission(
         },
         files={'file': (file.name, file)},
         custom_headers=headers
+    )
+
+
+def get_metadata(
+    field_names: List[str],
+    resource_type: str,
+    resource_id: Union[str, None],
+    show_disabled: bool,
+    out_format: str,
+):
+    params = {}
+    if not field_names:
+        raise ValueError("At least one field is required")
+    if resource_type == TENANT_RESOURCE and resource_id is not None:
+        raise ValueError("Cannot pass a resource ID if resource is System")
+    if resource_type in [ORG_RESOURCE, PROJECT_RESOURCE] and resource_id is None:
+        raise ValueError("Must pass a resource ID if resource is Organisation or Project")
+    if resource_type == ORG_RESOURCE:
+        params["org"] = resource_id
+    if resource_type == PROJECT_RESOURCE:
+        params["project"] = resource_id
+
+    params["fields"] = list(field_names)
+    params["includeall"] = show_disabled
+    
+    call_get_and_print(
+        f'{TENANT_PATH}/Metadata',
+        out_format,
+        params=params,
     )

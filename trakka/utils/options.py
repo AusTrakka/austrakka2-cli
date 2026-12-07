@@ -29,30 +29,6 @@ def opt_abbrev(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
-def opt_tracking_token(**attrs: t.Any):
-    defaults = {
-        'required': True,
-        'help': 'Tracking token for a dataset upload that can be used to query the upload status'
-    }
-    return create_option(
-        "-tt",
-        "--tracking_token",
-        **{**defaults, **attrs}
-    )
-
-
-def opt_detailed(**attrs: t.Any):
-    defaults = {
-        'help': "Do you want to fetch more detailed tracking information"
-    }
-    return create_option(
-        '--detailed',
-        type=bool,
-        is_flag=True,
-        default=False,
-        **{**defaults, **attrs}
-    )
-
 
 def opt_name(var_name='name', **attrs: t.Any):
     defaults = {
@@ -248,11 +224,10 @@ def options_seq_id_or_file(func):
 
 
 def opt_field_name(**attrs: t.Any):
-    options: dict[str, t.Any] = {
-        "required": True,
-        "multiple": True,
-        "help": "Field name for this project or organisation",
-        **attrs,
+    defaults = {
+        'required': True,
+        'multiple': True,
+        'help': 'Field name',
     }
     param_name = "field_names" if options["multiple"] else "field_name"
     return click.option(
@@ -261,7 +236,6 @@ def opt_field_name(**attrs: t.Any):
         param_name,
         **options,
     )
-
 
 def opt_new_name(**attrs: t.Any):
     defaults = {
@@ -276,6 +250,18 @@ def opt_new_name(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_new_abbrev(var_name:str="new_abbrev", **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': False,
+        'help': 'New abbreviation to assign to an entity.',
+    }
+    return create_option(
+        "--new",
+        var_name,
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
 
 def opt_description(**attrs: t.Any):
     defaults = {
@@ -697,8 +683,27 @@ def opt_fieldtype_value(var_name='values', **attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_is_multi_valued(is_update: bool = False, var_name = 'is_multi_valued', **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': False,
+        'help': 'Whether a field can have multiple values at once.',
+    }
+    return create_option(
+        '--is-multi-valued/--not-multi-valued',
+        var_name,
+        type=bool,
+        is_flag=True,
+        default=None if is_update else False,
+        **{**defaults, **attrs}
+    )
 
-def opt_resource_type(**attrs: t.Any):
+def opt_resource_type(
+        valid_resources: t.Union[t.List[str], None] = None, 
+        **attrs: t.Any
+):
+    if valid_resources is None:
+        valid_resources = ALL_RESOURCES
     defaults = {
         'required': True,
         'help': 'Resource type that is the subject of access control. ',
@@ -706,7 +711,7 @@ def opt_resource_type(**attrs: t.Any):
     return create_option(
         '-rt',
         '--resource-type',
-        type=click.Choice(ALL_RESOURCES),
+        type=click.Choice(valid_resources),
         **{**defaults, **attrs}
     )
 
