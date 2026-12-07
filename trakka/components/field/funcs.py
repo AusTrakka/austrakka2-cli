@@ -21,12 +21,15 @@ list_more_fields = [
     'columnOrder']
 
 @logger_wraps()
-def list_fields(view_type: str, out_format: str):
+def list_fields(view_type: str, out_format: str, show_disabled: bool):
     """
     List all metadata fields
     """
     response = api_get(
         path=f"{METADATA_COLUMN_V2_PATH}",
+        params={
+            "includeDisabled": show_disabled
+        }
     )
 
     data = response['data'] if ('data' in response) else response 

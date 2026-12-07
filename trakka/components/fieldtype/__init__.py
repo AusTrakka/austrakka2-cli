@@ -8,7 +8,7 @@ from trakka.components.fieldtype.funcs import update_fieldtype
 from trakka.components.fieldtype.value import value
 from trakka.utils.cmd_filter import hide_admin_cmds
 from trakka.utils.cmd_filter import show_admin_cmds
-from trakka.utils.options import opt_description
+from trakka.utils.options import opt_description, opt_show_disabled
 from trakka.utils.options import opt_fieldtype_value
 from trakka.utils.options import opt_is_active
 from trakka.utils.options import opt_name
@@ -28,9 +28,10 @@ fieldtype.add_command(value) if show_admin_cmds() else None
 
 @fieldtype.command('list')
 @table_format_option()
-def fieldtype_list(out_format: str):
+@opt_show_disabled(help="Show disabled field types", required=False, hidden=hide_admin_cmds())
+def fieldtype_list(out_format: str, show_disabled: bool):
     """List metadata field types, including different categorical fields"""
-    list_fieldtypes(out_format)
+    list_fieldtypes(out_format, show_disabled)
 
 
 @fieldtype.command('add', hidden=hide_admin_cmds())
