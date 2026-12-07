@@ -86,7 +86,7 @@ def get_project_field_list(
 @logger_wraps()
 def remove_project_field(abbrev: str, field_names: List[str]):
 
-    return api_patch(
+    return api_delete(
         path=f'{PROJECT_PATH}/remove-project-field/{abbrev}',
         data=field_names
     )

@@ -224,11 +224,12 @@ def options_seq_id_or_file(func):
 
 
 def opt_field_name(**attrs: t.Any):
-    defaults = {
-        'required': True,
-        'multiple': True,
-        'help': 'Field name',
+    options: dict[str, t.Any] = {
+        "required": True,
+        "multiple": True,
+        "help": "Field name",
     }
+    options.update(attrs)
     param_name = "field_names" if options["multiple"] else "field_name"
     return click.option(
         "-fn",
@@ -810,12 +811,11 @@ def opt_field_hidden(**attrs: t.Any):
     defaults = {
         'required': False,
         'default': None,
-        'help': 'Set whether the field is hidden in the UI (true or false). '
-                'Omit to leave the hidden setting unchanged.',
+        'help': 'Set whether the field is hidden or visible in the UI. '
+                'Omit to leave the setting unchanged.',
     }
     return create_option(
-        '--hidden',
-        type=click.BOOL,
+        '--hidden/--visible',
         **{**defaults, **attrs}
     )
 
