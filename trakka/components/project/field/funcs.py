@@ -1,7 +1,7 @@
 from typing import List
 from loguru import logger
 
-from trakka.utils.api import api_patch, api_get, api_post
+from trakka.utils.api import api_patch, api_get, api_post, api_delete
 from trakka.utils.misc import logger_wraps
 from trakka.utils.output import print_dict
 from trakka.utils.paths import PROJECT_PATH
