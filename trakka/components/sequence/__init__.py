@@ -6,6 +6,7 @@ import click
 from trakka.utils.output import table_format_option
 
 from trakka.utils.option_utils import RequiredMutuallyExclusiveOption, get_seq_list
+from trakka.utils.options import SEQFILE_HELP_TEXT
 from trakka.utils.options import opt_seq_type
 from trakka.utils.options import opt_organisation, opt_project
 from trakka.utils.options import opt_output_dir
@@ -61,9 +62,7 @@ seq.add_command(sync)
     "-fl",
     required=False,
     multiple=False,
-    help='Optional input file containing Seq_ID of the sample record(s). '
-         'The file must be UTF-8 encoded plain text. '
-         'There should be one Seq_ID per line. Blank lines will be ignored.',
+    help=SEQFILE_HELP_TEXT,
     cls=RequiredMutuallyExclusiveOption,
     mutually_exclusive=['seq_id', 'project', 'org'])
 def seq_get(
@@ -118,9 +117,7 @@ def seq_get(
     "-fl",
     required=False,
     multiple=False,
-    help='Optional input file containing Seq_ID of the sample record(s). '
-         'The file must be UTF-8 encoded plain text. '
-         'There should be one Seq_ID per line. Blank lines will be ignored.',
+    help=SEQFILE_HELP_TEXT,
     cls=RequiredMutuallyExclusiveOption,
     mutually_exclusive=['seq_id', 'project', 'org'])
 def seq_list(

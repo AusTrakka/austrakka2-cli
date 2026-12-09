@@ -228,6 +228,9 @@ def opt_seq_id(**attrs: t.Any):
 
 # This decorator provides both the @opt_seq_id and @opt_file options, mutually exclusive.
 # Common for commands that accept either a list of seq_ids or a file containing seq_ids
+SEQFILE_HELP_TEXT = 'Optional input file containing Seq_ID of the sample record(s). ' \
+ + 'The file must be UTF-8 encoded plain text. ' \
+ + 'There should be one Seq_ID per line. Blank lines will be ignored.'
 def options_seq_id_or_file(func):
     _opt_seq_id = opt_seq_id(
         required=False,
@@ -238,9 +241,7 @@ def options_seq_id_or_file(func):
     _opt_file = opt_file(
         required=False,
         multiple=False,
-        help='Optional input file containing Seq_ID of the sample record(s). '
-             'The file must be UTF-8 encoded plain text. '
-             'There should be one Seq_ID per line. Blank lines will be ignored.',
+        help=SEQFILE_HELP_TEXT,
         cls=RequiredMutuallyExclusiveOption,
         mutually_exclusive=['seq_id']
     )
