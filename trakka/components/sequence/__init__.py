@@ -5,11 +5,13 @@ import click
 
 from trakka.utils.output import table_format_option
 
-from trakka.utils.option_utils import RequiredMutuallyExclusiveOption
+from trakka.utils.option_utils import RequiredMutuallyExclusiveOption, get_seq_list
+from trakka.utils.options import SEQFILE_HELP_TEXT
 from trakka.utils.options import opt_seq_type
 from trakka.utils.options import opt_organisation, opt_project
 from trakka.utils.options import opt_output_dir
 from trakka.utils.options import opt_seq_id
+from trakka.utils.options import opt_file
 from trakka.utils.options import opt_force_mutex_skip
 from trakka.utils.options import opt_skip_mutex_force
 from trakka.utils.options import opt_delete_all
@@ -43,25 +45,33 @@ seq.add_command(sync)
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'org'])
+    mutually_exclusive=['seq_id', 'org', 'file'])
 @opt_organisation(
     required=False,
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'project'])
+    mutually_exclusive=['seq_id', 'project', 'file'])
 @opt_seq_id(
     required=False,
     default=None,
     help='The Seq_IDs of specific sequences to download',
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['project', 'org'])
+    mutually_exclusive=['project', 'org', 'file'])
+@opt_file(
+    "-fl",
+    required=False,
+    multiple=False,
+    help=SEQFILE_HELP_TEXT,
+    cls=RequiredMutuallyExclusiveOption,
+    mutually_exclusive=['seq_id', 'project', 'org'])
 def seq_get(
         output_dir,
         seq_type: str,
         project: str,
         org: str,
         seq_id: List[str],
+        file: str,
 ):
     """Download sequence files to the local drive. 
 
@@ -70,14 +80,15 @@ def seq_get(
         trakka seq get -t fasta --project Example-Project --outdir ~/Downloads/fasta-files
     """
     seq_type_enum = convert_to_seq_type(seq_type)
-    
+    seq_ids = get_seq_list(seq_id, file)
+
     # Pass the enum value instead of the string
     get_sequences(
         output_dir,
         seq_type_enum,
         project,
         org,
-        seq_id,
+        seq_ids,
     )
 
 
@@ -89,35 +100,44 @@ def seq_get(
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'org'])
+    mutually_exclusive=['seq_id', 'org', 'file'])
 @opt_organisation(
     required=False,
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'project'])
+    mutually_exclusive=['seq_id', 'project', 'file'])
 @opt_seq_id(
     required=False,
     default=None,
     help='The Seq_IDs of specific sequences to download',
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['project', 'org'])
+    mutually_exclusive=['project', 'org', 'file'])
+@opt_file(
+    "-fl",
+    required=False,
+    multiple=False,
+    help=SEQFILE_HELP_TEXT,
+    cls=RequiredMutuallyExclusiveOption,
+    mutually_exclusive=['seq_id', 'project', 'org'])
 def seq_list(
         out_format: str,
         seq_type: str,
         project: str,
         org: str,
         seq_id: List[str],
+        file: str,
 ):
     """List sequences for a project, organisation, or specified Seq_IDs"""
     seq_type_enum = convert_to_seq_type(seq_type)
-    
+    seq_ids = get_seq_list(seq_id, file)
+
     list_sequences(
         out_format,
         project,
         org,
         seq_type_enum,
-        seq_id
+        seq_ids
     )
 
 
