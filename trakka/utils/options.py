@@ -372,13 +372,15 @@ def opt_csv(**attrs: t.Any):
     )
 
 
-def opt_file(**attrs: t.Any):
+# Providing shortcut param so commands can avoid clash with --format, but
+# this option shortcut should really be updated across the board
+def opt_file(option_shortcut='-f', **attrs: t.Any):
     defaults = {
         'required': False,
         'help': 'File',
     }
     return create_option(
-            "-f",
+        option_shortcut,
         "--file",
         "file",
         type=click.File('rb'),
