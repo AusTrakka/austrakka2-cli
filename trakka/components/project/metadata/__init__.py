@@ -1,10 +1,11 @@
+from typing import Optional
+
 import click
 
-from trakka.utils.output import FORMATS
 from trakka.utils.output import table_format_option
-from .funcs import get_view, \
-    download_view
+from trakka.utils.output import FORMATS
 
+from .funcs import download_view
 
 @click.group()
 @click.pass_context
@@ -17,13 +18,6 @@ def metadata(ctx):
     """
     ctx.context = ctx.parent.context
 
-
-@metadata.command('list')
-@click.argument('project-abbrev', type=str)
-@table_format_option()
-def get_dataset_view(project_abbrev: str, out_format: str):
-    """Get view information for a given project."""
-    get_view(project_abbrev, out_format)
 
 @metadata.command('get')
 @click.argument('project-abbrev', type=str)

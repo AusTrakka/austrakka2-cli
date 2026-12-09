@@ -18,7 +18,7 @@ def list_fieldtypes(out_format: str):
     data = response['data'] if ('data' in response) else response
     for row in data:
         if 'validValues' in row:
-            row['validValues'] = ",".join([val['name'] for val in row['validValues']])
+            row['validValues'] = ";".join([val['name'] for val in row['validValues']])
     print_dict(data, out_format)
 
 
@@ -46,7 +46,7 @@ def add_fieldtype(
 def update_fieldtype(
         name: str,
         description: str,
-        is_active: bool,
+        is_active: bool
 ):
     field_type = get_fieldtype_by_name_v2(name)
 

@@ -29,30 +29,6 @@ def opt_abbrev(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
-def opt_tracking_token(**attrs: t.Any):
-    defaults = {
-        'required': True,
-        'help': 'Tracking token for a dataset upload that can be used to query the upload status'
-    }
-    return create_option(
-        "-tt",
-        "--tracking_token",
-        **{**defaults, **attrs}
-    )
-
-
-def opt_detailed(**attrs: t.Any):
-    defaults = {
-        'help': "Do you want to fetch more detailed tracking information"
-    }
-    return create_option(
-        '--detailed',
-        type=bool,
-        is_flag=True,
-        default=False,
-        **{**defaults, **attrs}
-    )
-
 
 def opt_name(var_name='name', **attrs: t.Any):
     defaults = {
@@ -157,20 +133,6 @@ def opt_dashboard_name(var_name='dashboard_name', **attrs: t.Any):
         **{**defaults, **attrs}
     )
 
-def opt_project_client_type(var_name='client_type', **attrs: t.Any):
-    defaults = {
-        'required': True,
-        'help': 'Project client type tag, to manage in which web' +
-                ' client this project will show up in',
-    }
-    return create_option(
-        "-ct",
-        "--client-type",
-        var_name,
-        type=click.STRING,
-        **{**defaults, **attrs}
-    )
-
 
 def opt_group_name(var_name='group_name', **attrs: t.Any):
     defaults = {
@@ -265,7 +227,7 @@ def opt_field_name(**attrs: t.Any):
     defaults = {
         'required': True,
         'multiple': True,
-        'help': 'Field name to show for this project',
+        'help': 'Field name',
     }
     return create_option(
         "-fn",
@@ -273,7 +235,6 @@ def opt_field_name(**attrs: t.Any):
         type=click.STRING,
         **{**defaults, **attrs}
     )
-
 
 def opt_new_name(**attrs: t.Any):
     defaults = {
@@ -288,6 +249,18 @@ def opt_new_name(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_new_abbrev(var_name:str="new_abbrev", **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': False,
+        'help': 'New abbreviation to assign to an entity.',
+    }
+    return create_option(
+        "--new",
+        var_name,
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
 
 def opt_description(**attrs: t.Any):
     defaults = {
@@ -507,6 +480,19 @@ def opt_user_identifier(**attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_resource_identifier(**attrs: t.Any):
+    defaults = {
+        'required': True,
+        'help': 'Resource abbreviation or global ID',
+    }
+    return create_option(
+        '-id',
+        '--resource-id',
+        'resource_id',
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
 def opt_identifier(option_name='-id', var_name='identifier', **attrs: t.Any):
     defaults = {
         'required': True,
@@ -696,8 +682,27 @@ def opt_fieldtype_value(var_name='values', **attrs: t.Any):
         **{**defaults, **attrs}
     )
 
+def opt_is_multi_valued(is_update: bool = False, var_name = 'is_multi_valued', **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': False,
+        'help': 'Whether a field can have multiple values at once.',
+    }
+    return create_option(
+        '--is-multi-valued/--not-multi-valued',
+        var_name,
+        type=bool,
+        is_flag=True,
+        default=None if is_update else False,
+        **{**defaults, **attrs}
+    )
 
-def opt_resource_type(**attrs: t.Any):
+def opt_resource_type(
+        valid_resources: t.Union[t.List[str], None] = None, 
+        **attrs: t.Any
+):
+    if valid_resources is None:
+        valid_resources = ALL_RESOURCES
     defaults = {
         'required': True,
         'help': 'Resource type that is the subject of access control. ',
@@ -705,7 +710,7 @@ def opt_resource_type(**attrs: t.Any):
     return create_option(
         '-rt',
         '--resource-type',
-        type=click.Choice(ALL_RESOURCES),
+        type=click.Choice(valid_resources),
         **{**defaults, **attrs}
     )
 
@@ -809,7 +814,8 @@ def opt_merge_algorithm(**attrs: t.Any):
         'help': 'Merge algorithm used to generate views for the sample table.',
         'type': click.Choice(['show-all', 'override']),
         'callback': map_merge_algo,
-        'required': True,
+        'required': False,
+        'default': 'override'
     }
     return create_option(
         '--merge-algorithm',
@@ -892,5 +898,29 @@ def opt_watermark_trees(**attrs: t.Any):
         type=bool,
         is_flag=True,
         required=False,
+        **{**defaults, **attrs}
+    )
+
+def opt_announcement_subject(**attrs: t.Any):
+    defaults = {
+        "help": "The subject header on the announcement",
+    }
+    return create_option(
+        '--subject', "-s",
+        type=click.STRING,
+        required=True,
+        default=None,
+        **{**defaults, **attrs}
+    )
+
+def opt_announcement_body(**attrs: t.Any):
+    defaults = {
+        "help": "The body content of the announcement",
+    }
+    return create_option(
+        '--body', "-b",
+        type=click.STRING,
+        required=True,
+        default=None,
         **{**defaults, **attrs}
     )

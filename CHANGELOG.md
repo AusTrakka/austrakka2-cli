@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
+## [0.96.2] - 2026-12-04
+
+### Added
+- `metadata get`.
+
+## [0.96.1] - 2026-12-02
+
+### Added
+- `project dataset get`.
+- `project dataset get-v2` (experimental).
+
+## [0.96.0] - 2026-12-01
+
+### Added
+- Admin commands `admin rlog [enable|disable]`.
+- `org metadata get-v2` (experimental).
+- `project metadata get-v2` (experimental).
+- `project field [update|add-value|remove-value|list]`.
+
+### Changed
+- `project show` displays an object of proforma details. For a table of fields use `project field list`.
+- `project field-class` -> `project field update`.
+
+## [0.95.0] - 2026-11-17
+
+### Removed
+- `-ct/--client-type` from `project [add|update]`.
+
+## [0.94.0] - 2026-11-10
+
+### Added
+- `-vt/--view-type` to `iam privilege list`.
+- `iam role show`.
+- `--event-status` to `log list`.
+- `org [enable|disable]`.
+- `tree version get`.
+
+### Changed
+- `-id` -> `-id/--resource-id` for `iam privilege list`.
+
+### Removed
+- `[--is-active|--not-active]` from `org update`. Use `org [enable|disable]` instead.
+
 ## [0.93.1] - 2026-11-04
 
 ### Fixed

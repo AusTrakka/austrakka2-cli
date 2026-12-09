@@ -60,27 +60,21 @@ def plot_add(
 @click.argument('plot-abbrev', type=str)
 @opt_name(required=False)
 @opt_description(required=False)
-@opt_project(required=False)
 @opt_plottype(required=False)
 @opt_plotspec()
-@opt_is_active(is_update=True)
 def plot_update(
         plot_abbrev: str,
         name: str,
         description: str,
-        project: str,
         plottype: str,
         spec: BufferedReader,
-        is_active: bool,
 ):
     update_plot(
         plot_abbrev,
         name,
         description,
-        project,
         plottype,
-        spec,
-        is_active,
+        spec
     )
 
 
