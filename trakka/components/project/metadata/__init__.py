@@ -1,3 +1,5 @@
+from typing import Optional
+
 import click
 
 from trakka.utils.output import table_format_option

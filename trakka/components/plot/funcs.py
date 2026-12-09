@@ -61,7 +61,7 @@ def update_plot(
         name: str,
         description: str,
         plot_type: str,
-        spec: BufferedReader,
+        spec: BufferedReader|None,
 ):
     if spec is not None:
         spec_string = spec.read()
