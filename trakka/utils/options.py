@@ -230,7 +230,7 @@ def opt_field_name(var_name="field_names", **attrs: t.Any):
     }
     return create_option(
         "-fn",
-        "--field-name",
+        "--field-names",
         var_name,
         type=click.STRING,
         **{**defaults, **attrs}
