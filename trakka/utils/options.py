@@ -222,22 +222,20 @@ def options_seq_id_or_file(func):
     )
     return _opt_seq_id(_opt_file(func))
 
-
-def opt_field_name(**attrs: t.Any):
-    options: dict[str, t.Any] = {
-        "required": True,
-        "multiple": True,
-        "help": "Field name",
+def opt_field_name(var_name="field_names", **attrs: t.Any):
+    defaults = {
+        'required': True,
+        'multiple': True,
+        'help': 'Field name',
     }
-    options.update(attrs)
-    param_name = "field_names" if options["multiple"] else "field_name"
-    return click.option(
+    return create_option(
         "-fn",
         "--field-name",
-        param_name,
-        **options,
+        var_name,
+        type=click.STRING,
+        **{**defaults, **attrs}
     )
-
+    
 def opt_new_name(**attrs: t.Any):
     defaults = {
         'required': True,

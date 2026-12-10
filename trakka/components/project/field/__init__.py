@@ -36,7 +36,7 @@ def project_add_field(project_abbrev: str, field_source):
 
 
 @field.command('update', hidden=hide_admin_cmds())
-@opt_field_name(multiple=False)
+@opt_field_name(multiple=False, var_name="field_name")
 @opt_field_source()
 @opt_field_hidden()
 @click.argument('project-abbrev', type=str)
