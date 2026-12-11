@@ -58,6 +58,7 @@ def add_field(
         column_order: int,
         private: bool,
         examples: str,
+        is_multi_valued: bool,
 ):
     """
     Add a field
@@ -90,6 +91,7 @@ def add_field(
             "Description": description,
             "Examples": examples,
             "NndssFieldLabel": nndss_label,
+            "IsMultiValued": is_multi_valued,
         }
     )
 
@@ -106,6 +108,7 @@ def update_field(
         geo_field: bool,
         column_order: int,
         is_private: bool,
+        is_multi_valued: bool,
 ):
     """
     Update a field
@@ -148,6 +151,9 @@ def update_field(
     
     if examples is not None:
         patch_fields["examples"] = examples
+
+    if is_multi_valued is not None:
+        patch_fields['isMultiValued'] = is_multi_valued
 
     api_patch(
         path=f"{METADATA_COLUMN_V2_PATH}/{name}",

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
+## [0.96.2] - 2026-12-04
+
+### Added
+- `metadata get`.
+
+## [0.96.1] - 2026-12-02
+
+### Added
+- `project dataset get`.
+- `project dataset get-v2` (experimental).
+
 ## [0.96.0] - 2026-12-01
 
 ### Added
