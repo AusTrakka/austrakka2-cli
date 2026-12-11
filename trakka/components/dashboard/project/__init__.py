@@ -6,6 +6,7 @@ from trakka.components.dashboard.project.funcs import add_dashboard
 from trakka.components.dashboard.project.funcs import update_dashboard
 from trakka.components.dashboard.project.funcs import list_dashboards
 from trakka.components.dashboard.project.funcs import rename_dashboard
+from trakka.components.dashboard.project.funcs import delete_dashboard
 from ....utils.options import *
 
 
@@ -45,3 +46,10 @@ def dashboards_list(out_format: str):
 def dashboard_rename(dashboard_id: int, new_name: str):
     """Rename a project dashboard"""
     rename_dashboard(dashboard_id, new_name)
+
+
+@project.command('delete', hidden=hide_admin_cmds())
+@click.argument('dashboard-id', type=int)
+def dashboard_delete(dashboard_id: int):
+    """Delete a project dashboard"""
+    delete_dashboard(dashboard_id)
