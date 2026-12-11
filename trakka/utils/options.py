@@ -222,8 +222,7 @@ def options_seq_id_or_file(func):
     )
     return _opt_seq_id(_opt_file(func))
 
-
-def opt_field_name(**attrs: t.Any):
+def opt_field_name(var_name="field_names", **attrs: t.Any):
     defaults = {
         'required': True,
         'multiple': True,
@@ -232,10 +231,11 @@ def opt_field_name(**attrs: t.Any):
     return create_option(
         "-fn",
         "--field-names",
+        var_name,
         type=click.STRING,
         **{**defaults, **attrs}
     )
-
+    
 def opt_new_name(**attrs: t.Any):
     defaults = {
         'required': True,
@@ -786,6 +786,34 @@ def opt_field_and_source(**attrs: t.Any):
         '-fs',
         '--field-source',
         type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+def opt_field_source(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'New source for the field. '
+                'Sources include: both, sample, dataset. '
+                'Omit to leave the source unchanged.',
+    }
+    return create_option(
+        '-s',
+        '--source',
+        type=click.STRING,
+        **{**defaults, **attrs}
+    )
+
+
+def opt_field_hidden(**attrs: t.Any):
+    defaults = {
+        'required': False,
+        'default': None,
+        'help': 'Set whether the field is hidden or visible in the UI. '
+                'Omit to leave the setting unchanged.',
+    }
+    return create_option(
+        '--hidden/--visible',
         **{**defaults, **attrs}
     )
 
