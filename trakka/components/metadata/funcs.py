@@ -48,7 +48,6 @@ def add_metadata(
 @logger_wraps()
 def append_metadata(
         file: BufferedReader,
-        owner_org: str,
         shared_projects: List[str],
         proforma_abbrev: str,
         blanks_will_delete: bool,
@@ -62,7 +61,7 @@ def append_metadata(
     _call_batched_submission(
         path, 
         file, 
-        owner_org, 
+        "", 
         shared_projects, 
         proforma_abbrev, 
         batch_size)
