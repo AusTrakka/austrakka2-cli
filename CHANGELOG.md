@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
+## [0.96.3] - 2026-12-09
+
+### Added
+- `seq list` and `seq get` commands can now take a `--file` option to specify a list of Seq_IDs.
+
 ## [0.96.2] - 2026-12-04
 
 ### Added

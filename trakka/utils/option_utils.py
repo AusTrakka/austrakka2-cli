@@ -102,10 +102,6 @@ def get_seq_list(
         seq_ids: [str] = None,
         file: BufferedReader = None,
 ):
-    if file is None and (seq_ids is None or len(seq_ids) == 0):
-        raise ValueError(
-            "Either Seq_IDs or file must be provided to share sequences")
-
     if file:
         seq_id_list = [line.decode("utf-8").strip() for line in file if line.strip()]
     else:
