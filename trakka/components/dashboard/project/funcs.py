@@ -2,10 +2,12 @@ from trakka.utils.helpers.output import call_get_and_print
 from trakka.utils.api import api_post
 from trakka.utils.api import api_put
 from trakka.utils.api import api_patch
+from trakka.utils.api import api_delete
 from trakka.utils.misc import logger_wraps
 from trakka.utils.paths import PROJECT_DASHBOARD_PATH
 
 RENAME = 'rename'
+DELETE = 'delete'
 
 
 @logger_wraps()
@@ -54,4 +56,14 @@ def rename_dashboard(dashboard_id: int, new_name: str):
     api_patch(
         path=f'{PROJECT_DASHBOARD_PATH}/{RENAME}/{dashboard_id}',
         data=new_name
+    )
+
+
+@logger_wraps()
+def delete_dashboard(dashboard_id: int):
+    """
+    Delete a dashboard.
+    """
+    api_delete(
+        path=f'{PROJECT_DASHBOARD_PATH}/{DELETE}/{dashboard_id}'
     )
