@@ -7,7 +7,7 @@ verify_ssl = true
 pylint = "==4.0.4"
 autopep8 = "==2.3.2"
 pycodestyle = "==2.14.0"
-pytest = "==9.0.2"
+pytest = "==9.0.3"
 vistir = "==0.8.0"
 pytest-azurepipelines = "==1.0.5"
 cx-freeze = "==8.6.4"
