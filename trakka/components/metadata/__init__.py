@@ -68,7 +68,6 @@ def submission_add(
     to be updated. All samples must already exist.
 """)
 @click.argument('file', type=click.File('rb'))
-@opt_owner_org(required=True)
 @opt_shared_projects()
 @opt_proforma()
 @opt_blanks_delete()
@@ -76,14 +75,12 @@ def submission_add(
                 default=5000)
 def submission_append(
         file: BufferedReader, 
-        owner_org: str,
         shared_projects: List[str],
         proforma: str, 
         blanks_will_delete: bool,
         batch_size: int):   
     append_metadata(
         file, 
-        owner_org, 
         shared_projects, 
         proforma, 
         blanks_will_delete, 
