@@ -17,8 +17,9 @@ def field(ctx):
 @field.command('list', help='List metadata fields')
 @opt_view_type()
 @table_format_option()
-def field_list(view_type: str, out_format: str):
-    list_fields(view_type, out_format)
+@opt_show_disabled(help="Show disabled fields", required=False, hidden=hide_admin_cmds())
+def field_list(view_type: str, out_format: str, show_disabled: bool):
+    list_fields(view_type, out_format, show_disabled)
 
 
 @field.command(

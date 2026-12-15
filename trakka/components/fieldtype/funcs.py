@@ -10,9 +10,12 @@ from trakka.utils.helpers.fieldtype import get_fieldtype_by_name_v2
 
 
 @logger_wraps()
-def list_fieldtypes(out_format: str):
+def list_fieldtypes(out_format: str, show_disabled: bool):
     response = api_get(
         path=f"{METADATA_COLUMN_TYPE_V2_PATH}",
+        params={
+            "includeDisabled": show_disabled
+        }
     )
 
     data = response['data'] if ('data' in response) else response
