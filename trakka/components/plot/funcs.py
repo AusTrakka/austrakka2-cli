@@ -60,10 +60,8 @@ def update_plot(
         abbrev: str,
         name: str,
         description: str,
-        project: str,
         plot_type: str,
-        spec: str,
-        is_active: bool,
+        spec: BufferedReader,
 ):
     if spec is not None:
         spec_string = spec.read()
@@ -73,22 +71,17 @@ def update_plot(
     plot = get_plot_by_abbrev(abbrev)
     plot_put = {
         prop: plot[prop] for prop in [
-            'abbreviation',
             'name',
             'description',
-            'spec',
-            'projectAbbreviation',
-            'isActive']}
+            'spec'
+        ]
+    }
     plot_put['plotTypeName'] = plot['plotType']
 
     if name is not None:
         plot_put['name'] = name
     if description is not None:
         plot_put['description'] = description
-    if project is not None:
-        plot_put['project'] = project
-    if is_active is not None:
-        plot_put['isActive'] = is_active
     if plot_type is not None:
         plot_put['plotType'] = plot_type
     if spec_string is not None:

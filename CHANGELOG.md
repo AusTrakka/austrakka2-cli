@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
+## [0.97.0] - 2026-12-16
+
+### Added
+- `announcement create`.
+- `dashboard project delete`.
+- `project field update`.
+- `tree rename`.
+- `--is-multi-valued/--not-multi-valued` to `field [add|update]`.
+
+### Removed
+- `project dataset async-add`.
+- `project dataset track-upload`.
+- `project metadata list`.
+- `project dataset get-v2`. Functionality merged into `project dataset get`.
+- `org metadata get-v2`. Functionality merged into `org metadata get`.
+- `project metadata get-v2`. Functionality merged into `project metadata get`.
+- `-p/--project` and `--is-active/--not-active` from `plot update`.
+
 ## [0.96.3] - 2026-12-09
 
 ### Added

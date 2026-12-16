@@ -45,6 +45,7 @@ def field_list(view_type: str, out_format: str):
 @opt_is_geo()
 @opt_examples()
 @opt_private()
+@opt_is_multi_valued()
 def field_add(
         name: str,
         description: str,
@@ -55,6 +56,7 @@ def field_add(
         column_order: int,
         is_private: bool,
         examples: str,
+        is_multi_valued: bool
 ):
     add_field(
         name,
@@ -65,7 +67,8 @@ def field_add(
         geo_field,
         column_order,
         is_private,
-        examples
+        examples,
+        is_multi_valued
     )
 
 
@@ -92,6 +95,7 @@ def field_add(
 @opt_private(is_update=True)
 @click.option('--viz/--no-viz', default=None,
               help="This field may be used for colour visualisation in trees or plots")
+@opt_is_multi_valued(is_update=True)
 def field_update(
         fieldname: str,
         name: str,
@@ -103,6 +107,7 @@ def field_update(
         geo_field: bool,
         column_order: int,
         is_private: bool,
+        is_multi_valued: bool,
 ):
     update_field(
         fieldname,
@@ -114,7 +119,8 @@ def field_update(
         viz,
         geo_field,
         column_order,
-        is_private
+        is_private,
+        is_multi_valued
     )
 
 

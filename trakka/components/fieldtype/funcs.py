@@ -46,7 +46,7 @@ def add_fieldtype(
 def update_fieldtype(
         name: str,
         description: str,
-        is_active: bool,
+        is_active: bool
 ):
     field_type = get_fieldtype_by_name_v2(name)
 

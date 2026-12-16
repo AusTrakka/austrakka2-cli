@@ -19,7 +19,7 @@ def field(ctx):
 @field.command('add', hidden=hide_admin_cmds())
 @opt_identifier(help="Org identifier")
 @opt_field_name()
-def group_add_field(identifier, field_names):
+def org_add_field(identifier, field_names):
     '''
     Add fields to the data view for the given org
     '''
@@ -29,7 +29,7 @@ def group_add_field(identifier, field_names):
 @field.command('remove', hidden=hide_admin_cmds())
 @opt_identifier(help="Org identifier")
 @opt_field_name()
-def group_remove_field(identifier, field_names):
+def org_remove_field(identifier, field_names):
     '''
     Remove fields from the data view for the given org
     '''
@@ -40,7 +40,7 @@ def group_remove_field(identifier, field_names):
 @opt_identifier(help="Org identifier")
 @table_format_option()
 @opt_view_type()
-def group_list_field(identifier: str, out_format: str, view_type: str):
+def org_list_field(identifier: str, out_format: str, view_type: str):
     '''
     List of fields in data view for the given org
     '''
