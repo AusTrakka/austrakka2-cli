@@ -1,7 +1,7 @@
 import click
 from trakka.utils.options import opt_analysis_label
 from trakka.components.project.dataset.funcs import add_dataset, \
-    list_dataset, disable_dataset, get_dataset, get_dataset_v2
+    list_dataset, disable_dataset, get_dataset
 from trakka.utils.output import FORMATS, table_format_option
 
 
@@ -52,14 +52,3 @@ def dataset_disable(project_abbrev: str, dataset_id: int):
 def dataset_get(project_abbrev: str, dataset_id: int, out_format: str):
     """Get a dataset for a given project"""
     get_dataset(project_abbrev, dataset_id, out_format)
-
-
-@dataset.command('get-v2')
-@click.option('-id',
-              '--dataset-id',
-              help='dataset to get', )
-@click.argument('project-abbrev', type=str)
-@table_format_option(FORMATS.CSV)
-def dataset_get_v2(project_abbrev: str, dataset_id: int, out_format: str):
-    """[Experimental] Get a dataset for a given project"""
-    get_dataset_v2(project_abbrev, dataset_id, out_format)
