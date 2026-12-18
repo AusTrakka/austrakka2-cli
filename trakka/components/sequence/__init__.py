@@ -21,6 +21,7 @@ from trakka.utils.cmd_filter import hide_admin_cmds
 from .funcs import get_sequences
 from .funcs import list_sequences
 from .funcs import purge_sequence
+from .funcs import disable_sequence
 from .add import add
 from .sync import sync
 from ...utils.enums.seq import convert_to_seq_type
@@ -161,3 +162,12 @@ def sequence_purge(
     """Purge all sequences associated with the specified Seq_ID."""
     seq_type_enum = convert_to_seq_type(seq_type)
     purge_sequence(seq_id, seq_type_enum, skip, force, delete_all)
+
+
+@seq.command('disable', hidden=hide_admin_cmds())
+@opt_seq_id(help='The Seq_ID of the sample which needs to have sequences disabled.', multiple=False)
+@opt_seq_type()
+def sequence_disable(seq_id: str, seq_type: str):
+    """Disable sequences associated with the specified Seq_ID."""
+    seq_type_enum = convert_to_seq_type(seq_type)
+    disable_sequence(seq_id, seq_type_enum)

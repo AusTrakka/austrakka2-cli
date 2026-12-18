@@ -224,6 +224,12 @@ def purge_sequence(seq_id: str, seq_type: SeqType, skip: bool, force: bool, dele
         custom_headers=custom_headers
     )
 
+
+def disable_sequence(seq_id: str, seq_type: SeqType):
+    api_patch(
+        path="/".join([SEQUENCE_PATH, SEQUENCE_BY_SAMPLE_PATH, seq_id, seq_type.value, "disable"])
+    )
+
 def _calc_name_prefix(fasta_file):
     original_filename = Path(fasta_file.name)
     if not original_filename:
