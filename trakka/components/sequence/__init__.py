@@ -5,7 +5,7 @@ import click
 
 from trakka.utils.output import table_format_option
 
-from trakka.utils.option_utils import RequiredMutuallyExclusiveOption, get_seq_list
+from trakka.utils.option_utils import RequiredMutuallyExclusiveOption, get_seq_list, create_option
 from trakka.utils.options import SEQFILE_HELP_TEXT
 from trakka.utils.options import opt_seq_type
 from trakka.utils.options import opt_organisation, opt_project
@@ -100,31 +100,42 @@ def seq_get(
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'org', 'file'])
+    mutually_exclusive=['seq_id', 'org', 'file', 'system'])
 @opt_organisation(
     required=False,
     default=None,
     multiple=False,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'project', 'file'])
+    mutually_exclusive=['seq_id', 'project', 'file', 'system'])
 @opt_seq_id(
     required=False,
     default=None,
-    help='The Seq_IDs of specific sequences to download',
+    help='The Seq_IDs of specific sequences to list',
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['project', 'org', 'file'])
+    mutually_exclusive=['project', 'org', 'file', 'system'])
+# interim code while we decide metadata get / seq list syntax
+# note --system option is NOT and should not be available on seq get or sync
+@create_option(
+    '--system',
+    is_flag=True,
+    required=False,
+    default=None,
+    help='List all sequences in the system',
+    cls=RequiredMutuallyExclusiveOption,
+    mutually_exclusive=['project', 'org', 'file', 'seq_id'])
 @opt_file(
     "-fl",
     required=False,
     multiple=False,
     help=SEQFILE_HELP_TEXT,
     cls=RequiredMutuallyExclusiveOption,
-    mutually_exclusive=['seq_id', 'project', 'org'])
+    mutually_exclusive=['seq_id', 'project', 'org', 'system'])
 def seq_list(
         out_format: str,
         seq_type: str,
         project: str,
         org: str,
+        system: bool,
         seq_id: List[str],
         file: str,
 ):
@@ -134,6 +145,7 @@ def seq_list(
 
     list_sequences(
         out_format,
+        system,
         project,
         org,
         seq_type_enum,

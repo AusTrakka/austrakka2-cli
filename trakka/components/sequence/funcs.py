@@ -31,6 +31,7 @@ from trakka.utils.paths import SEQUENCE_PATH
 from trakka.utils.paths import SEQUENCE_TYPE_QUERY
 from trakka.utils.paths import SEQUENCE_READ_QUERY
 from trakka.utils.paths import SEQUENCE_DOWNLOAD_PATH
+from trakka.utils.paths import SEQUENCE_BY_SYSTEM_PATH
 from trakka.utils.paths import SEQUENCE_BY_PROJECT_PATH
 from trakka.utils.paths import SEQUENCE_BY_ORG_PATH
 from trakka.utils.paths import SEQUENCE_BY_SAMPLE_PATH
@@ -444,12 +445,17 @@ def _get_seq_data(
         org: str,
         seq_type: SeqType = None,
         seq_ids: List[str] = None,
+        system: bool = False,
 ):
-    if project is None and org is None and (seq_ids is None or len(seq_ids) == 0):
+    if not system and project is None and org is None and (seq_ids is None or len(seq_ids) == 0):
         raise ValueError(
             "Either project, organisation, or Seq_IDs must be provided to get sequence information")
     data = []
-    if project:
+    if system:
+        api_path = f'{SEQUENCE_PATH}/{SEQUENCE_BY_SYSTEM_PATH}'
+        data = api_get(path=api_path)['data']
+        result = _filter_sequences(data, seq_type)
+    elif project:
         api_path = _get_seq_api_by_project(project)
         data = api_get(path=api_path)['data']
         result = _filter_sequences(data, seq_type)
@@ -496,6 +502,7 @@ def get_sequences(
 # pylint: disable=duplicate-code
 def list_sequences(
         out_format: str,
+        system: bool,
         project: str,
         org: str,
         seq_type: SeqType = None,
@@ -506,6 +513,7 @@ def list_sequences(
         org,
         seq_type,
         seq_ids,
+        system,
     )
     print_dataframe(
         data,
