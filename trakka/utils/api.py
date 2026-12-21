@@ -1,23 +1,22 @@
 import http
 import json
+from http import HTTPStatus
+from json.decoder import JSONDecodeError
 from typing import Callable
 from typing import Dict
 from typing import List
 from typing import Union
-from json.decoder import JSONDecodeError
-from http import HTTPStatus
 
-from httpx import HTTPStatusError
 import httpx
+from httpx import HTTPStatusError
 
-from trakka.utils.enums.api import RESPONSE_MESSAGES, RESPONSE_TYPE, RESPONSE_TYPE_WARNING
-from trakka.utils.exceptions import FailedResponseException
-from trakka.utils.exceptions import UnknownResponseException
-from trakka.utils.exceptions import UnauthorizedException
-from trakka.utils.output import log_response
+from trakka import __version__
 from trakka.utils.context import CxtKey
 from trakka.utils.context import TrakkaCxt
-from trakka import __version__
+from trakka.utils.exceptions import FailedResponseException
+from trakka.utils.exceptions import UnauthorizedException
+from trakka.utils.exceptions import UnknownResponseException
+from trakka.utils.output import log_response
 
 CONTENT_TYPE_JSON = 'application/json'
 CONTENT_TYPE_MULTIPART = 'multipart/form-data; charset=utf-8; boundary=+++'
@@ -67,7 +66,10 @@ def _get_data(body: Union[Dict, List] = None) -> str:
 def _get_url(path: str):
     return f'{TrakkaCxt.get_value(CxtKey.URI)}/api/{path}'
 
-def get_response(response: httpx.Response, log_resp: bool = False, log_warnings: bool = False) -> Dict:
+def get_response(
+        response: httpx.Response,
+        log_resp: bool = False,
+        log_warnings: bool = False) -> Dict:
     _check_response(response)
     parsed_resp = {} \
         if response.status_code == HTTPStatus.NO_CONTENT else response.json()
