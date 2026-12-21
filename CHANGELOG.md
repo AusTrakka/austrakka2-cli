@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
+## [0.97.1] - 2026-12-21
+
+### Added
+- `--system` to `seq list`.
+
 ## [0.97.0] - 2026-12-16
 
 ### Added
