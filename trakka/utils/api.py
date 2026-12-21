@@ -1,22 +1,22 @@
 import http
 import json
+from http import HTTPStatus
+from json.decoder import JSONDecodeError
 from typing import Callable
 from typing import Dict
 from typing import List
 from typing import Union
-from json.decoder import JSONDecodeError
-from http import HTTPStatus
 
-from httpx import HTTPStatusError
 import httpx
+from httpx import HTTPStatusError
 
-from trakka.utils.exceptions import FailedResponseException
-from trakka.utils.exceptions import UnknownResponseException
-from trakka.utils.exceptions import UnauthorizedException
-from trakka.utils.output import log_response
+from trakka import __version__
 from trakka.utils.context import CxtKey
 from trakka.utils.context import TrakkaCxt
-from trakka import __version__
+from trakka.utils.exceptions import FailedResponseException
+from trakka.utils.exceptions import UnauthorizedException
+from trakka.utils.exceptions import UnknownResponseException
+from trakka.utils.output import log_response
 
 CONTENT_TYPE_JSON = 'application/json'
 CONTENT_TYPE_MULTIPART = 'multipart/form-data; charset=utf-8; boundary=+++'
@@ -66,13 +66,17 @@ def _get_data(body: Union[Dict, List] = None) -> str:
 def _get_url(path: str):
     return f'{TrakkaCxt.get_value(CxtKey.URI)}/api/{path}'
 
-
-def get_response(response: httpx.Response, log_resp: bool = False) -> Dict:
+def get_response(
+        response: httpx.Response,
+        log_resp: bool = False,
+        log_warnings: bool = False) -> Dict:
     _check_response(response)
     parsed_resp = {} \
         if response.status_code == HTTPStatus.NO_CONTENT else response.json()
     if log_resp:
         log_response(parsed_resp)
+    elif log_warnings:
+        log_response(parsed_resp, warnings_only=log_warnings)
     return parsed_resp
 
 
@@ -90,6 +94,7 @@ def _get_client(
 def _use_http_client(
         content_type: str = CONTENT_TYPE_JSON,
         log_resp: bool = False,
+        log_warnings: bool = False,
         parse_resp: bool = True
 ):
     def decorator(func):
@@ -97,17 +102,17 @@ def _use_http_client(
             with _get_client(content_type) as client:
                 response = func(*args, **kwargs, client=client)
                 if parse_resp:
-                    return get_response(response, log_resp)
+                    return get_response(response, log_resp, log_warnings)
                 return response
         return inner_func
     return decorator
 
 
-@_use_http_client()
+@_use_http_client(log_warnings=True)
 def api_get(
         path: str,
         params: Dict = None,
-        client: httpx.Client = None,
+        client: httpx.Client = None
 ):
     return client.get(
         _get_url(path),
