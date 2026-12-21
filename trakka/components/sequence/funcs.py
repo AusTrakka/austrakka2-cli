@@ -441,11 +441,11 @@ def _get_seq_api_by_sample_names(seq_ids: List[str]):
 
 # pylint: disable=duplicate-code,no-else-return
 def _get_seq_data(
-        system: bool,
         project: str,
         org: str,
         seq_type: SeqType = None,
         seq_ids: List[str] = None,
+        system: bool = False,
 ):
     if not system and project is None and org is None and (seq_ids is None or len(seq_ids) == 0):
         raise ValueError(
@@ -509,11 +509,11 @@ def list_sequences(
         seq_ids: List[str] = None,
 ):
     data = _get_seq_data(
-        system,
         project,
         org,
         seq_type,
         seq_ids,
+        system,
     )
     print_dataframe(
         data,
