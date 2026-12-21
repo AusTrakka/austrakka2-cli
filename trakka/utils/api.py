@@ -10,6 +10,7 @@ from http import HTTPStatus
 from httpx import HTTPStatusError
 import httpx
 
+from trakka.utils.enums.api import RESPONSE_MESSAGES, RESPONSE_TYPE, RESPONSE_TYPE_WARNING
 from trakka.utils.exceptions import FailedResponseException
 from trakka.utils.exceptions import UnknownResponseException
 from trakka.utils.exceptions import UnauthorizedException
@@ -66,13 +67,14 @@ def _get_data(body: Union[Dict, List] = None) -> str:
 def _get_url(path: str):
     return f'{TrakkaCxt.get_value(CxtKey.URI)}/api/{path}'
 
-
-def get_response(response: httpx.Response, log_resp: bool = False) -> Dict:
+def get_response(response: httpx.Response, log_resp: bool = False, log_warnings: bool = False) -> Dict:
     _check_response(response)
     parsed_resp = {} \
         if response.status_code == HTTPStatus.NO_CONTENT else response.json()
     if log_resp:
         log_response(parsed_resp)
+    elif log_warnings:
+        log_response(parsed_resp, warnings_only=log_warnings)
     return parsed_resp
 
 
@@ -90,6 +92,7 @@ def _get_client(
 def _use_http_client(
         content_type: str = CONTENT_TYPE_JSON,
         log_resp: bool = False,
+        log_warnings: bool = False,
         parse_resp: bool = True
 ):
     def decorator(func):
@@ -97,17 +100,17 @@ def _use_http_client(
             with _get_client(content_type) as client:
                 response = func(*args, **kwargs, client=client)
                 if parse_resp:
-                    return get_response(response, log_resp)
+                    return get_response(response, log_resp, log_warnings)
                 return response
         return inner_func
     return decorator
 
 
-@_use_http_client()
+@_use_http_client(log_warnings=True)
 def api_get(
         path: str,
         params: Dict = None,
-        client: httpx.Client = None,
+        client: httpx.Client = None
 ):
     return client.get(
         _get_url(path),

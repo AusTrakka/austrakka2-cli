@@ -241,19 +241,20 @@ def log_response_compact(response):
             log_item_compact(msg)
 
 
-def log_response(response):
+def log_response(response, warnings_only: bool = False):
     if not response:
         return
 
     def log_item(item):
-        if item[RESPONSE_TYPE] == RESPONSE_TYPE_SUCCESS:
+        if item[RESPONSE_TYPE] == RESPONSE_TYPE_SUCCESS and not warnings_only:
             log_dict({item.pop(RESPONSE_TYPE): item}, logger.success)
         elif item[RESPONSE_TYPE] == RESPONSE_TYPE_WARNING:
             log_dict({item.pop(RESPONSE_TYPE): item}, logger.warning)
-        elif item[RESPONSE_TYPE] == RESPONSE_TYPE_ERROR:
+        elif item[RESPONSE_TYPE] == RESPONSE_TYPE_ERROR and not warnings_only:
             log_dict({item.pop(RESPONSE_TYPE): item}, logger.error)
         else:
-            log_dict({'Unknown response:': item}, logger.critical)
+            if not warnings_only:
+                log_dict({'Unknown response:': item}, logger.critical)
 
     if RESPONSE_MESSAGES in response:
         for item in response[RESPONSE_MESSAGES]:
@@ -262,13 +263,12 @@ def log_response(response):
         # This is to handle for legacy endpoints that don't return ApiResponse
         for item in response:
             log_item(item)
-    if RESPONSE_DATA in response and response[RESPONSE_DATA] is not None:
+    if not warnings_only and RESPONSE_DATA in response and response[RESPONSE_DATA] is not None:
         if isinstance(response[RESPONSE_DATA], dict):
             log_dict({'Inserted': response[RESPONSE_DATA]}, logger.success)
         else:
             for item in response[RESPONSE_DATA]:
                 log_dict({'Inserted': item}, logger.success)
-
 
 def create_response_object(message: str, message_type: str):
     return {
